@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <script>try{var t=JSON.parse(localStorage.getItem('touchmaster_v1')||'{}').theme;if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Touch Typing — Interactive Keyboard Trainer | TouchMaster</title>
+  <meta name="description" content="Practice touch typing with interactive exercises, a color-coded virtual keyboard, real-time WPM and accuracy stats, and finger guidance. Three practice modes: Guided, Normal, and Challenge." />
+  <meta name="keywords" content="typing practice, typing trainer, interactive typing, WPM test, typing speed test, keyboard practice, touch typing practice" />
+  <meta name="author"  content="TouchMaster" />
+  <meta name="robots"  content="index, follow" />
+  <meta name="theme-color" content="#06b6d4" />
+  <link rel="canonical" href="https://touchmaster.app/practice.html" />
+
+
+  <link rel="icon" type="image/png" href="assets/icons/touch-master-dark-mode-logo.png" />
+
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="TouchMaster" />
+  <meta property="og:title"       content="Touch Typing Practice — Real-Time WPM Trainer | TouchMaster" />
+  <meta property="og:description" content="Interactive typing practice with visual keyboard, finger hints, real-time WPM and accuracy. Guided, Normal, and Challenge modes." />
+  <meta property="og:url"         content="https://touchmaster.app/practice.html" />
+
+
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Touch Typing Practice | TouchMaster" />
+  <meta name="twitter:description" content="Interactive typing trainer with real-time WPM, accuracy, and visual keyboard." />
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home",     "item": "https://touchmaster.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Lessons",  "item": "https://touchmaster.app/lessons.html" },
+      { "@type": "ListItem", "position": 3, "name": "Practice", "item": "https://touchmaster.app/practice.html" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/keyboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="TouchMaster — Interactive 10-Finger Typing">
+        <img src="assets/icons/touch-master-dark-mode-logo.png"
+             alt="TouchMaster" class="nav-logo logo-dark" />
+        <img src="assets/icons/touch-master-white-mode-logo.jpeg"
+             alt="TouchMaster" class="nav-logo logo-light" />
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html"      class="nav-link" role="listitem">Home</a>
+        <a href="lessons.html"    class="nav-link" role="listitem">Lessons</a>
+        <a href="statistics.html" class="nav-link" role="listitem">Statistics</a>
+      </div>
+      <div class="navbar-actions">
+        <button id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container page-main" id="main-content">
+  <div class="practice-layout" id="practice-root">
+
+
+    <div class="practice-header">
+      <div class="practice-lesson-info">
+        <div class="lesson-badge" id="lesson-badge">Lesson 1 · Stage 1</div>
+        <h1 id="lesson-title">Loading…</h1>
+        <p  id="lesson-desc" style="color:var(--text-secondary); margin-top:.25rem; font-size:.9rem; max-width:640px;"></p>
+      </div>
+      <div class="practice-controls">
+        <div class="mode-selector" role="group" aria-label="Practice mode">
+          <button class="mode-btn active" data-mode="guided"    aria-pressed="true">Guided</button>
+          <button class="mode-btn"        data-mode="normal"    aria-pressed="false">Normal</button>
+          <button class="mode-btn"        data-mode="challenge" aria-pressed="false">Challenge</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-instructions" aria-expanded="false" aria-controls="instructions-panel">💡 Instructions</button>
+        <a href="lessons.html" class="btn btn-secondary btn-sm">← Lessons</a>
+      </div>
+    </div>
+
+
+    <div class="instructions-panel hidden" id="instructions-panel" role="region" aria-label="Lesson instructions">
+      <h2 style="font-size:.9rem; font-weight:700; margin-bottom:.6rem; color:var(--accent);">Instructions</h2>
+      <ul id="instructions-list"></ul>
+    </div>
+
+
+    <div id="finger-guide-wrap" class="hidden" role="region" aria-label="Finger placement guide">
+      <div class="section-header"><span class="section-title">Finger Guide</span></div>
+      <div class="finger-guide" id="finger-guide"></div>
+    </div>
+
+
+    <div class="stats-bar" role="status" aria-live="polite" aria-label="Live typing statistics">
+      <div class="stat-pill wpm">
+        <span class="pill-label">WPM</span>
+        <span class="pill-value" id="stat-wpm" aria-label="Words per minute">0</span>
+      </div>
+      <div class="stat-pill accuracy">
+        <span class="pill-label">Accuracy</span>
+        <span class="pill-value" id="stat-accuracy" aria-label="Accuracy percentage">100</span>
+        <span class="pill-unit">%</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-label">Correct</span>
+        <span class="pill-value" id="stat-correct">0</span>
+      </div>
+      <div class="stat-pill errors">
+        <span class="pill-label">Errors</span>
+        <span class="pill-value" id="stat-errors">0</span>
+      </div>
+      <div class="stat-pill" style="margin-left:auto;">
+        <span class="pill-label">Time</span>
+        <span class="pill-value" id="stat-time">0:00</span>
+      </div>
+    </div>
+
+
+    <div class="exercise-progress">
+      <span id="ex-label" style="white-space:nowrap;">Exercise 1 / 7</span>
+      <div class="progress-bar" style="flex:1;" role="progressbar" aria-label="Exercise progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" id="ex-progress" style="width:0%"></div>
+      </div>
+      <span id="ex-chars" style="white-space:nowrap; color:var(--text-muted);">0 / 0 chars</span>
+    </div>
+
+
+    <div class="typing-area-wrap" id="typing-wrap">
+      <div class="typing-area" id="typing-area" role="textbox" aria-multiline="false" aria-label="Typing practice area — type the highlighted characters">
+        <input id="typing-input" type="text" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" tabindex="0"
+               aria-hidden="true" />
+      </div>
+      <div class="typing-hint" id="typing-hint" aria-live="polite">
+        Click here or press any key to start typing
+      </div>
+    </div>
+
+
+    <div class="keyboard-section" role="img" aria-label="Visual keyboard showing finger zones and current key">
+      <div class="section-header">
+        <span class="section-title">Virtual Keyboard</span>
+        <span class="text-muted" style="font-size:.82rem;" id="mode-label">Guided Mode</span>
+      </div>
+      <div class="keyboard-wrap" id="keyboard"></div>
+      <div class="finger-legend" id="finger-legend" aria-label="Finger color legend"></div>
+    </div>
+
+
+    <div class="keyboard-mobile-note">
+      Virtual keyboard visible on desktop. Use a physical keyboard to practice.
+    </div>
+
+  </div>
+</main>
+
+
+<div class="modal-backdrop hidden" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="completion-modal-inner">
+    <div class="modal-icon" id="modal-icon" aria-hidden="true">🎉</div>
+    <h2 class="modal-title" id="modal-title">Exercise Complete!</h2>
+    <p class="modal-subtitle" id="modal-subtitle"></p>
+    <div class="modal-stats">
+      <div class="modal-stat"><div class="ms-label">Accuracy</div><div class="ms-value" id="modal-accuracy">—</div></div>
+      <div class="modal-stat"><div class="ms-label">WPM</div><div class="ms-value" id="modal-wpm">—</div></div>
+      <div class="modal-stat"><div class="ms-label">Correct</div><div class="ms-value" id="modal-correct">—</div></div>
+      <div class="modal-stat"><div class="ms-label">Errors</div><div class="ms-value" id="modal-errors">—</div></div>
+    </div>
+    <div id="modal-achievements"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+
+<footer style="background:var(--bg-secondary); border-top:1px solid var(--border); padding:1.5rem 0; margin-top:2rem;">
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; align-items:center; font-size:.85rem; color:var(--text-muted);">
+    <span style="display:flex; align-items:center; gap:.6rem;">
+      <img src="assets/icons/touch-master-dark-mode-logo.png"   alt="TouchMaster" class="logo-dark"  style="height:30px; width:auto;" />
+      <img src="assets/icons/touch-master-white-mode-logo.jpeg" alt="TouchMaster" class="logo-light" style="height:30px; width:auto;" />
+      <span>— Free Touch Typing Course</span>
+    </span>
+    <nav aria-label="Footer links" style="display:flex; gap:1.25rem;">
+      <a href="index.html"      style="color:var(--text-secondary);">Home</a>
+      <a href="lessons.html"    style="color:var(--text-secondary);">Lessons</a>
+      <a href="statistics.html" style="color:var(--text-secondary);">Statistics</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="data/lessons.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>
